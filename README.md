@@ -192,11 +192,11 @@ dan data uji NIM sendiri (`2511510007`).
 | `screenshots/06b-put-200.png` | Toast `Diupdate (HTTP 200)` + Logcat `PUT ?id=... 200 OK` + list setelah refresh |
 | `screenshots/07a-delete-dialog.png` | Dialog konfirmasi `Hapus?` untuk data NIM sendiri |
 | `screenshots/07b-delete-200.png` | Toast `Dihapus` + Logcat `DELETE ?id=... 200 OK` + list setelah data hilang |
-| `screenshots/08-gagal.png` | Toast `Gagal (409): nim 2511510007 sudah terdaftar` + Logcat `409 Conflict` |
+| `screenshots/08-gagal.png` | Toast `Gagal (409): NIM sudah terdaftar` + Logcat `409 Conflict` |
 
 ### Penjelasan kasus gagal (`08-gagal.png`)
 
-Penambahan data gagal dengan **HTTP 409** dan Toast `Gagal (409): nim 2511510007 sudah terdaftar`
+Penambahan data gagal dengan **HTTP 409** dan Toast `Gagal (409): NIM sudah terdaftar`
 karena kolom `nim` di tabel `mahasiswa` bersifat `UNIQUE`, sehingga NIM yang sudah ada di database
 tidak boleh didaftarkan ulang.
 
@@ -210,4 +210,4 @@ tidak boleh didaftarkan ulang.
 - [x] Build terbukti: `gradlew assembleDebug` BUILD SUCCESSFUL, APK `com.fai2511510007.akademik`
 - [x] App dijalankan tanpa crash: list tampil, search jalan, tambah 201, edit 200, hapus 200
 - [x] `screenshots/` berisi 10 file bukti dari emulator API 34
-- [ ] 2 link GitHub public sudah diisi di bagian **Link Repo**
+- [x] 2 link GitHub public sudah diisi di bagian **Link Repo**
