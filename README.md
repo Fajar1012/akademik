@@ -17,10 +17,9 @@ menggunakan Retrofit + Gson + Coroutines.
 
 | Repo | Link |
 |---|---|
-| **Repo 1 — REST API (UTS)** | `https://github.com/<username>/uts-rest-api` |
-| **Repo 2 — Android Akademik** | `https://github.com/<username>/akademik` |
+| **Repo 1 — REST API (UTS)** | https://github.com/Fajar1012/pdcs_uts |
+| **Repo 2 — Android Akademik** | https://github.com/Fajar1012/akademik |
 
-> Ganti `<username>` dengan username GitHub sendiri sebelum submit, dan pastikan kedua repo **public**.
 
 ## Identitas Teknis Aplikasi
 
@@ -36,13 +35,13 @@ menggunakan Retrofit + Gson + Coroutines.
 Diatur di [`ApiClient.kt`](app/src/main/java/com/fai2511510007/akademik/network/ApiClient.kt):
 
 ```kotlin
-const val BASE_URL = "http://10.0.2.2/uts-rest-api/api/"
+const val BASE_URL = "http://10.0.2.2/pdcs_uts/api/"
 ```
 
 | Perangkat | BASE_URL |
 |---|---|
-| **Emulator (dipakai untuk screenshot)** | `http://10.0.2.2/uts-rest-api/api/` |
-| HP fisik (satu WiFi dengan laptop) | `http://192.168.1.10/uts-rest-api/api/` |
+| **Emulator (dipakai untuk screenshot)** | `http://10.0.2.2/pdcs_uts/api/` |
+| HP fisik (satu WiFi dengan laptop) | `http://192.168.1.10/pdcs_uts/api/` |
 
 Catatan:
 - `10.0.2.2` adalah alias `localhost` laptop dari dalam emulator Android.
@@ -74,12 +73,17 @@ Body POST/PUT memakai key **`nama`, `nim`, `jurusan_id`** (angka FK). Salah key 
 
 ### 1. Jalankan server (REST API)
 
-1. Copy folder `uts-rest-api/` ke `C:\xampp\htdocs\`.
+1. Copy folder `pdcs_uts/` ke `C:\xampp\htdocs\`.
 2. Nyalakan **Apache** dan **MySQL** di XAMPP Control Panel.
-3. Import database lewat phpMyAdmin: `uts-rest-api/db/akademik_2511510007.sql`
-   (otomatis membuat DB `akademik_2511510007`, tabel `jurusan` + `mahasiswa`, dan data uji NIM `2511510007`).
-4. Sesuaikan user/password MySQL di `uts-rest-api/config/database.php` bila perlu.
-5. Uji di browser / Postman: <http://localhost/uts-rest-api/api/mahasiswa.php> → harus balas JSON `status: true`.
+3. Import database lewat phpMyAdmin: `pdcs_uts/database/pdcs.sql`
+   (membuat DB `pdcs` berisi tabel `jurusan`, `mahasiswa`, dan `matakuliah`).
+4. Tambahkan data uji dengan NIM sendiri:
+   ```sql
+   INSERT INTO mahasiswa (jurusan_id, nama, nim, created_at)
+   VALUES (1, 'Fajar Arif Inzaghi', '2511510007', CURDATE());
+   ```
+5. Sesuaikan `$host`, `$user`, `$pass`, dan `$port` MySQL di `pdcs_uts/config.php` bila perlu.
+6. Uji di browser / Postman: <http://localhost/pdcs_uts/api/mahasiswa.php> → harus balas JSON `status: true`.
 
 ### 2. Jalankan aplikasi Android
 
@@ -184,10 +188,10 @@ dan data uji NIM sendiri (`2511510007`).
 | `screenshots/03-get-search-atau-detail.png` | Hasil Search NIM `2511510007` + Logcat `GET ?search=... 200 OK` |
 | `screenshots/04-post-form.png` | Form Tambah terisi NIM sendiri sebelum SIMPAN |
 | `screenshots/05-post-201.png` | Toast `Tersimpan (HTTP 201)` + Logcat `POST ... 201 Created` + list setelah auto-refresh |
-| `screenshots/06a-put-form.png` | Form Edit ter-prefill (`ID Mahasiswa: 9`, Nama, NIM) + Jurusan ID diisi manual |
-| `screenshots/06b-put-200.png` | Toast `Diupdate (HTTP 200)` + Logcat `PUT ?id=9 ... 200 OK` + list setelah refresh |
+| `screenshots/06a-put-form.png` | Form Edit ter-prefill (ID Mahasiswa, Nama, NIM) + Jurusan ID diisi manual |
+| `screenshots/06b-put-200.png` | Toast `Diupdate (HTTP 200)` + Logcat `PUT ?id=... 200 OK` + list setelah refresh |
 | `screenshots/07a-delete-dialog.png` | Dialog konfirmasi `Hapus?` untuk data NIM sendiri |
-| `screenshots/07b-delete-200.png` | Toast `Dihapus` + Logcat `DELETE ?id=1 ... 200 OK` + list setelah data hilang |
+| `screenshots/07b-delete-200.png` | Toast `Dihapus` + Logcat `DELETE ?id=... 200 OK` + list setelah data hilang |
 | `screenshots/08-gagal.png` | Toast `Gagal (409): nim 2511510007 sudah terdaftar` + Logcat `409 Conflict` |
 
 ### Penjelasan kasus gagal (`08-gagal.png`)

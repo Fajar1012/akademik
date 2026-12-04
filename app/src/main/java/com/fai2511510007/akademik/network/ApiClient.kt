@@ -10,14 +10,14 @@ import java.util.concurrent.TimeUnit
  * Singleton Retrofit.
  *
  * GANTI BASE_URL sesuai perangkat:
- *  - Emulator  : http://10.0.2.2/uts-rest-api/api/
- *  - HP fisik  : http://192.168.1.10/uts-rest-api/api/  (IP LAN laptop, satu WiFi)
+ *  - Emulator  : http://10.0.2.2/pdcs_uts/api/
+ *  - HP fisik  : http://192.168.1.10/pdcs_uts/api/  (IP LAN laptop, satu WiFi)
  *
  * Catatan: BASE_URL WAJIB diakhiri garis miring "/".
  */
 object ApiClient {
 
-    const val BASE_URL = "http://10.0.2.2/uts-rest-api/api/"
+    const val BASE_URL = "http://10.0.2.2/pdcs_uts/api/"
 
     /** Tag yang dipakai OkHttp Logging-Interceptor, mudah difilter di Logcat. */
     private const val LOG_TAG = "API_AKADEMIK"
