@@ -92,39 +92,6 @@ Body POST/PUT memakai key **`nama`, `nim`, `jurusan_id`** (angka FK). Salah key 
 3. Run ke emulator / HP fisik.
 4. Tekan **Uji Koneksi API** — status harus hijau `Terhubung (HTTP 200) - N data`.
 
-### Build lewat command line (opsional)
-
-Gradle Wrapper **8.7** sudah disertakan, jadi tidak perlu install Gradle manual —
-wrapper akan mengunduh distribusinya sendiri saat pertama kali dijalankan.
-
-```bat
-cd akademik
-
-gradlew.bat tasks           :: cek wrapper jalan
-gradlew.bat assembleDebug   :: build APK debug
-gradlew.bat installDebug    :: pasang ke emulator/HP yang terhubung
-```
-
-Di Linux/macOS pakai `./gradlew` (beri izin eksekusi dulu: `chmod +x gradlew`).
-
-APK hasil build ada di `app/build/outputs/apk/debug/app-debug.apk`.
-
-**Syarat build dari CLI:**
-
-- **JDK 17** terpasang dan `JAVA_HOME` sudah di-set.
-  Bisa pakai JDK bawaan Android Studio, contoh di Windows:
-  `set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr`
-- **Android SDK** terpasang beserta `platforms;android-34` dan `build-tools;34.0.0`.
-  Lokasinya ditulis di file `local.properties` di root project (file ini
-  **tidak** di-commit karena berbeda tiap komputer):
-
-  ```properties
-  sdk.dir=C\:\\Users\\<user>\\AppData\\Local\\Android\\Sdk
-  ```
-
-  Android Studio membuat file ini otomatis saat project pertama kali dibuka.
-  Alternatifnya, set environment variable `ANDROID_HOME` ke folder SDK.
-
 ## Alur Fitur
 
 - **Uji Koneksi (3.1)** — tombol `Uji Koneksi API` + ProgressBar + TextView status.
@@ -142,39 +109,6 @@ APK hasil build ada di `app/build/outputs/apk/debug/app-debug.apk`.
 - **Hapus (3.4)** — AlertDialog konfirmasi `Hapus?` → `DELETE ?id=` → `200` → Toast `Dihapus` → `loadData()`.
 - **Penanganan error** — semua kegagalan `400/404/409` ditampilkan sebagai
   `Gagal (<code>): <message dari errorBody>` (lihat `ErrorUtils.kt`), bukan sekadar `Conflict` / `Not Found`.
-
-## Struktur Project
-
-```
-akademik/
-├─ gradlew                              (Gradle Wrapper 8.7, Linux/macOS)
-├─ gradlew.bat                          (Gradle Wrapper 8.7, Windows)
-├─ gradle/wrapper/
-│  ├─ gradle-wrapper.jar
-│  └─ gradle-wrapper.properties
-├─ settings.gradle.kts
-├─ build.gradle.kts
-├─ app/build.gradle.kts
-├─ app/src/main/
-│  ├─ AndroidManifest.xml
-│  ├─ java/com/fai2511510007/akademik/
-│  │  ├─ MainActivity.kt                (uji koneksi + list + search + detail + hapus)
-│  │  ├─ TambahMahasiswaActivity.kt     (POST)
-│  │  ├─ EditMahasiswaActivity.kt       (PUT)
-│  │  ├─ adapter/MahasiswaAdapter.kt    (3 listener: onItemClick, onEdit, onHapus)
-│  │  ├─ model/Mahasiswa.kt
-│  │  ├─ model/MahasiswaResponse.kt         (data = array)
-│  │  ├─ model/MahasiswaDetailResponse.kt   (data = object)
-│  │  ├─ model/BasicResponse.kt
-│  │  └─ network/ApiClient.kt, ApiInterface.kt, ErrorUtils.kt
-│  └─ res/layout/
-│     ├─ activity_main.xml
-│     ├─ activity_tambah_mahasiswa.xml
-│     ├─ activity_edit_mahasiswa.xml
-│     └─ item_mahasiswa.xml             (tvNama, tvNim, tvJurusan, btnEdit, btnHapus)
-├─ screenshots/
-└─ README.md
-```
 
 ## Daftar Screenshot
 
@@ -194,20 +128,13 @@ dan data uji NIM sendiri (`2511510007`).
 | `screenshots/07b-delete-200.png` | Toast `Dihapus` + Logcat `DELETE ?id=... 200 OK` + list setelah data hilang |
 | `screenshots/08-gagal.png` | Toast `Gagal (409): NIM sudah terdaftar` + Logcat `409 Conflict` |
 
+Nomor `06` dan `07` dipecah menjadi dua file karena form Edit otomatis tertutup saat
+update berhasil, dan dialog konfirmasi hapus tidak bisa tampil bersamaan dengan kondisi
+list sesudah data terhapus.
+
 ### Penjelasan kasus gagal (`08-gagal.png`)
 
 Penambahan data gagal dengan **HTTP 409** dan Toast `Gagal (409): NIM sudah terdaftar`
 karena kolom `nim` di tabel `mahasiswa` bersifat `UNIQUE`, sehingga NIM yang sudah ada di database
 tidak boleh didaftarkan ulang.
 
-## Checklist Sebelum Submit
-
-- [x] Package `com.fai2511510007.akademik` sama di `namespace`, `applicationId`, dan semua import
-- [x] Nama aplikasi `Akademik`
-- [x] `viewBinding = true`, Retrofit + Gson + Coroutines + Lifecycle KTX + Logging-Interceptor + RecyclerView + Material
-- [x] `INTERNET` + `ACCESS_NETWORK_STATE` + `usesCleartextTraffic`
-- [x] Data uji memakai NIM sendiri (`2511510007`)
-- [x] Build terbukti: `gradlew assembleDebug` BUILD SUCCESSFUL, APK `com.fai2511510007.akademik`
-- [x] App dijalankan tanpa crash: list tampil, search jalan, tambah 201, edit 200, hapus 200
-- [x] `screenshots/` berisi 10 file bukti dari emulator API 34
-- [x] 2 link GitHub public sudah diisi di bagian **Link Repo**
